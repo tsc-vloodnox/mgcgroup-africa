@@ -5,7 +5,7 @@ import { Content } from "./content";
 import { Features } from "./features";
 import { Testimonial } from "./testimonial";
 import { Video } from "./video";
-import { Callout } from "./callout";
+// import { Callout } from "./callout";
 import { Stats } from "./stats";
 import { CallToAction } from "./call-to-action";
 
@@ -30,8 +30,8 @@ const Block = (block: PageBlocks) => {
       return <Video data={block} />;
     case "PageBlocksHero":
       return <Hero data={block} />;
-    case "PageBlocksCallout":
-      return <Callout data={block} />;
+    // case "PageBlocksCallout":
+    //   return <Callout data={block} />;
     case "PageBlocksStats":
       return <Stats data={block} />;
     case "PageBlocksContent":

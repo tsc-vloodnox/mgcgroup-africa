@@ -1,24 +1,38 @@
 {
   "header": {
     "icon": {
-      "name": "Tina",
-      "color": "orange",
-      "style": "float"
+      "name": "MGC Group Africa",
+      "logo": "/logo.png",
+      "width": "120",
+      "height": "35"
     },
-    "name": "Tina Starter",
+    "name": "MGC Group Africa",
     "color": "default",
     "nav": [
       {
-        "href": "/",
-        "label": "Home"
+        "href": "#accueil",
+        "label": "Accueil"
       },
       {
-        "href": "/about",
-        "label": "About"
+        "href": "#entreprise",
+        "label": "Notre Entreprise"
       },
       {
-        "href": "/posts",
-        "label": "Blog"
+        "href": "#agriculture",
+        "label": "Agriculture"
+      },
+      {
+        "href": "#vtc",
+        "label": "NAbHÖRAN VTC",
+        "isNew": true
+      },
+      {
+        "href": "#equipe",
+        "label": "Equipe"
+      },
+      {
+        "href": "#contact",
+        "label": "Contact"
       }
     ]
   },
@@ -26,27 +40,21 @@
     "social": [
       {
         "icon": {
+          "name": "FaFacebookF"
+        },
+        "url": "#"
+      },
+      {
+        "icon": {
+          "name": "AiFillInstagram"
+        },
+        "url": "#"
+      },
+      {
+        "icon": {
           "name": "FaLinkedin"
         },
-        "url": "https://www.linkedin.com/company/tinacms"
-      },
-      {
-        "icon": {
-          "name": "FaGithub"
-        },
-        "url": "https://github.com/tinacms/tinacms"
-      },
-      {
-        "icon": {
-          "name": "FaYoutube"
-        },
-        "url": "https://www.youtube.com/@TinaCMS"
-      },
-      {
-        "icon": {
-          "name": "FaXTwitter"
-        },
-        "url": "https://x.com/TinaCMS"
+        "url": "#"
       }
     ]
   },

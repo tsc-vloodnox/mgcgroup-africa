@@ -2,15 +2,27 @@
 
 import React from "react";
 import Link from "next/link";
-import { Icon } from "../../icon";
 import { useLayout } from "../layout-context";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 
 export const Header = () => {
   const { globalSettings, theme } = useLayout();
   const header = globalSettings!.header!;
 
   const [menuState, setMenuState] = React.useState(false)
+
+    const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    e.preventDefault();
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setMenuState(false);
+    }
+  };
   return (
     <header>
       <nav
@@ -23,14 +35,12 @@ export const Header = () => {
                 href="/"
                 aria-label="home"
                 className="flex items-center space-x-2">
-                <Icon
-                  parentColor={header.color!}
-                  data={{
-                    name: header.icon!.name,
-                    color: header.icon!.color,
-                    style: header.icon!.style,
-                  }}
-                />{" "}
+                 <Image
+                src={header.icon!.logo}
+                alt={header.icon!.name}
+                width={header.icon!.width}
+                height={header.icon!.height}
+              />{" "}
                 <span>
                   {header.name}
                 </span>
@@ -50,8 +60,14 @@ export const Header = () => {
                     <li key={index}>
                       <Link
                         href={item!.href!}
+                                        onClick={(e) => handleNavClick(e, item.href)}
                         className="text-muted-foreground hover:text-accent-foreground block duration-150">
                         <span>{item!.label}</span>
+                        {item.isNew && (
+                  <span className="absolute -top-2 -right-8 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full">
+                    New
+                  </span>
+                )}
                       </Link>
                     </li>
                   ))}
@@ -66,8 +82,14 @@ export const Header = () => {
                     <li key={index}>
                       <Link
                         href={item!.href!}
+                        onClick={(e) => handleNavClick(e, item.href)}
                         className="text-muted-foreground hover:text-accent-foreground block duration-150">
                         <span>{item!.label}</span>
+                        {item.isNew && (
+                  <span className="absolute -top-2 -right-8 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full">
+                    New
+                  </span>
+                )}
                       </Link>
                     </li>
                   ))}

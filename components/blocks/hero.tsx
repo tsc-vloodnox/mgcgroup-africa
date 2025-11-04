@@ -1,6 +1,6 @@
 'use client';
+
 import { iconSchema } from '@/tina/fields/icon';
-import Image from 'next/image';
 import Link from 'next/link';
 import * as React from 'react';
 import type { Template } from 'tinacms';
@@ -9,10 +9,10 @@ import { PageBlocksHero, PageBlocksHeroImage } from '../../tina/__generated__/ty
 import { Icon } from '../icon';
 import { Section, sectionBlockSchemaField } from '../layout/section';
 import { AnimatedGroup } from '../motion-primitives/animated-group';
-import { TextEffect } from '../motion-primitives/text-effect';
-import { Button } from '../ui/button';
-import HeroVideoDialog from '../ui/hero-video-dialog';
+// import { Highlighter } from '@/components/ui/highlighter';
+import { MorphingText } from '@/components/ui/morphing-text';
 import { Transition } from 'motion/react';
+
 const transitionVariants = {
   container: {
     visible: {
@@ -42,7 +42,10 @@ const transitionVariants = {
 };
 
 export const Hero = ({ data }: { data: PageBlocksHero }) => {
-  // Extract the background style logic into a more readable format
+  // Textes pour le morphing effect (MGC GROUP AFRICA SARL)
+  const morphingTexts = ['MGC', 'group', 'AFRICA', 'sarl'];
+
+  // Extraction du style de gradient pour l'overlay
   let gradientStyle: React.CSSProperties | undefined = undefined;
   if (data.background) {
     const colorName = data.background
@@ -57,90 +60,106 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
     } as React.CSSProperties;
   }
 
+  // Handler pour le smooth scroll
+  const handleCTAClick = (e: React.MouseEvent<HTMLAnchorElement>, link: string) => {
+    if (link.startsWith('#')) {
+      e.preventDefault();
+      const element = document.querySelector(link);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
-    <Section background={data.background!}>
-      <div className='text-center sm:mx-auto lg:mr-auto lg:mt-0'>
+    <Section id="accueil" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background image avec overlay gradient */}
+      {data.image?.src && (
+        <div className="absolute inset-0">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url('${data.image.src}')` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-black/70" />
+        </div>
+      )}
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 py-20 text-center">
+        {/* Headline avec MorphingText */}
         {data.headline && (
-          <div data-tina-field={tinaField(data, 'headline')}>
-            <TextEffect preset='fade-in-blur' speedSegment={0.3} as='h1' className='mt-8 text-balance text-6xl md:text-7xl xl:text-[5.25rem]'>
-              {data.headline!}
-            </TextEffect>
-          </div>
-        )}
-        {data.tagline && (
-          <div data-tina-field={tinaField(data, 'tagline')}>
-            <TextEffect per='line' preset='fade-in-blur' speedSegment={0.3} delay={0.5} as='p' className='mx-auto mt-8 max-w-2xl text-balance text-lg'>
-              {data.tagline!}
-            </TextEffect>
+          <div className="mb-8 animate-fade-in" data-tina-field={tinaField(data, 'headline')}>
+            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+              <MorphingText texts={morphingTexts} />
+            </h1>
           </div>
         )}
 
-        <AnimatedGroup variants={transitionVariants} className='mt-12 flex flex-col items-center justify-center gap-2 md:flex-row'>
+        {/* Tagline avec Highlighter pour "agriculture durable" et "transport moderne" */}
+        {data.tagline && (
+          <div className="mb-8" data-tina-field={tinaField(data, 'tagline')}>
+            <p className="font-bold text-2xl md:text-2xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
+              {data.tagline}
+            </p>
+          </div>
+        )}
+
+        {/* Actions / CTAs */}
+        <AnimatedGroup variants={transitionVariants} className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12">
           {data.actions &&
             data.actions.map((action) => (
-              <div key={action!.label} data-tina-field={tinaField(action)} className='bg-foreground/10 rounded-[calc(var(--radius-xl)+0.125rem)] border p-0.5'>
-                <Button asChild size='lg' variant={action!.type === 'link' ? 'ghost' : 'default'} className='rounded-xl px-5 text-base'>
-                  <Link href={action!.link!}>
-                    {action?.icon && <Icon data={action?.icon} />}
-                    <span className='text-nowrap'>{action!.label}</span>
-                  </Link>
-                </Button>
+              <div key={action!.label} data-tina-field={tinaField(action)}>
+                <Link
+                  href={action!.link!}
+                  onClick={(e) => handleCTAClick(e, action!.link!)}
+                  className={`inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl ${
+                    action!.type === 'button'
+                      ? 'bg-primary-600 text-white hover:bg-primary-700'
+                      : 'bg-vtc-500 text-white hover:bg-vtc-600'
+                  }`}
+                >
+                  {action?.icon && <Icon data={action?.icon} />}
+                  <span>{action!.label}</span>
+                </Link>
               </div>
             ))}
         </AnimatedGroup>
       </div>
 
-      {data.image && (
-        <AnimatedGroup variants={transitionVariants}>
-          <div className='relative -mr-56 mt-8 overflow-hidden px-2 sm:mr-0 sm:mt-12 md:mt-20 max-w-full' data-tina-field={tinaField(data, 'image')}>
-            <div aria-hidden className='bg-linear-to-b absolute inset-0 z-10 from-transparent from-35% pointer-events-none' style={gradientStyle} />
-            <div className='inset-shadow-2xs ring-background dark:inset-shadow-white/20 bg-background relative mx-auto max-w-6xl overflow-hidden rounded-2xl border p-4 shadow-lg shadow-zinc-950/15 ring-1'>
-              <ImageBlock image={data.image} />
-            </div>
-          </div>
-        </AnimatedGroup>
-      )}
+      {/* Scroll indicator animé */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+        <div className="w-6 h-10 border-2 border-white rounded-full flex items-start justify-center p-2">
+          <div className="w-1 h-3 bg-white rounded-full animate-pulse"></div>
+        </div>
+      </div>
     </Section>
   );
 };
 
-const ImageBlock = ({ image }: { image: PageBlocksHeroImage }) => {
-  if (image.videoUrl) {
-    let videoId = '';
-    if (image.videoUrl) {
-      const embedPrefix = '/embed/';
-      const idx = image.videoUrl.indexOf(embedPrefix);
-      if (idx !== -1) {
-        videoId = image.videoUrl.substring(idx + embedPrefix.length).split('?')[0];
-      }
-    }
-    const thumbnailSrc = image.src ? image.src! : videoId ? `https://i3.ytimg.com/vi/${videoId}/maxresdefault.jpg` : '';
-
-    return <HeroVideoDialog videoSrc={image.videoUrl} thumbnailSrc={thumbnailSrc} thumbnailAlt='Hero Video' />;
-  }
-
-  if (image.src) {
-    return (
-      <Image
-        className='z-2 border-border/25 aspect-15/8 relative rounded-2xl border max-w-full h-auto'
-        alt={image!.alt || ''}
-        src={image!.src!}
-        height={4000}
-        width={3000}
-      />
-    );
-  }
-};
-
+// Schema Tina pour le bloc Hero
 export const heroBlockSchema: Template = {
   name: 'hero',
   label: 'Hero',
   ui: {
     previewSrc: '/blocks/hero.png',
     defaultItem: {
-      tagline: "Here's some text above the other text",
-      headline: 'This Big Text is Totally Awesome',
-      text: 'Phasellus scelerisque, libero eu finibus rutrum, risus risus accumsan libero, nec molestie urna dui a leo.',
+      background: 'bg-gradient-to-br from-green-900 to-emerald-800',
+      headline: 'MGC Group Africa SARL',
+      tagline: "De l'agriculture durable au transport moderne : votre partenaire de confiance en Guinée",
+      actions: [
+        {
+          label: 'Nos Produits Bio',
+          type: 'button',
+          icon: {
+            name: 'BiLeaf',
+            color: 'white',
+          },
+          link: '#agriculture',
+        },
+      ],
+      image: {
+        src: 'https://images.pexels.com/photos/2132180/pexels-photo-2132180.jpeg?auto=compress&cs=tinysrgb&w=1920',
+        alt: 'Agriculture durable en Guinée',
+      },
     },
   },
   fields: [
@@ -149,27 +168,31 @@ export const heroBlockSchema: Template = {
       type: 'string',
       label: 'Headline',
       name: 'headline',
+      description: 'Titre principal (sera affiché avec effet morphing)',
     },
     {
       type: 'string',
       label: 'Tagline',
       name: 'tagline',
+      ui: {
+        component: 'textarea',
+      },
+      description: 'Sous-titre avec highlights automatiques sur "agriculture durable" et "transport moderne"',
     },
     {
-      label: 'Actions',
+      label: 'Actions / CTAs',
       name: 'actions',
       type: 'object',
       list: true,
       ui: {
         defaultItem: {
-          label: 'Action Label',
+          label: 'Bouton CTA',
           type: 'button',
           icon: {
-              name: "Tina",
-              color: "white",
-              style: "float",
+            name: 'BiLeaf',
+            color: 'white',
           },
-          link: '/',
+          link: '#section',
         },
         itemProps: (item) => ({ label: item.label }),
       },
@@ -184,8 +207,8 @@ export const heroBlockSchema: Template = {
           name: 'type',
           type: 'string',
           options: [
-            { label: 'Button', value: 'button' },
-            { label: 'Link', value: 'link' },
+            { label: 'Button Primary', value: 'button' },
+            { label: 'Button Secondary', value: 'link' },
           ],
         },
         iconSchema as any,
@@ -193,29 +216,25 @@ export const heroBlockSchema: Template = {
           label: 'Link',
           name: 'link',
           type: 'string',
+          description: 'Utiliser # pour ancres internes (ex: #agriculture)',
         },
       ],
     },
     {
       type: 'object',
-      label: 'Image',
+      label: 'Image de fond',
       name: 'image',
       fields: [
         {
           name: 'src',
           label: 'Image Source',
           type: 'image',
+          description: 'Image de fond pour le hero (recommandé: 1920x1080px)',
         },
         {
           name: 'alt',
           label: 'Alt Text',
           type: 'string',
-        },
-        {
-          name: 'videoUrl',
-          label: 'Video URL',
-          type: 'string',
-          description: 'If using a YouTube video, make sure to use the embed version of the video URL',
         },
       ],
     },
