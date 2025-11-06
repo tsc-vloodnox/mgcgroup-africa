@@ -7,7 +7,7 @@ import { PageBlocksCta } from '@/tina/__generated__/types';
 import { Icon } from '../icon';
 import { Section } from '../layout/section';
 
-export const CallToAction = ({ data }: { data: PageBlocksCta }) => {
+export const Cta = ({ data }: { data: PageBlocksCta }) => {
     return (
         <Section>
             <div className="text-center">
@@ -45,18 +45,18 @@ export const ctaBlockSchema: Template = {
     ui: {
         previewSrc: "/blocks/cta.png",
         defaultItem: {
-            title: "Start Building",
-            description: "Get started with TinaCMS today and take your content management to the next level.",
+            title: "Contactez-nous",
+            description: "Une question ? Un projet ? Parlons-en ensemble",
             actions: [
                 {
-                    label: 'Get Started',
+                    label: 'Nous contacter',
                     type: 'button',
-                    link: '/',
+                    link: 'mailto:contact@mgcgroupafrica.com',
                 },
                 {
-                    label: 'Book Demo',
+                    label: 'Appeler',
                     type: 'link',
-                    link: '/',
+                    link: 'tel:+224620301899',
                 },
             ],
         },

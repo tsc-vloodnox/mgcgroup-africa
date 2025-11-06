@@ -1,15 +1,16 @@
 "use client";
-import React from "react";
+import React, { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "../../icon";
 import { useLayout } from "../layout-context";
+import { Mail, Phone } from "lucide-react";
 
 export const Footer = () => {
   const { globalSettings } = useLayout();
-  const { header, footer } = globalSettings!;
+  const { header, footer, contactInfo } = globalSettings!;
 
-    const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -20,46 +21,59 @@ export const Footer = () => {
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
-  }; 
+  };
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
-            <Image
-                            src={header.icon!.logo}
-                            alt={header.icon!.name}
-                            width={header.icon!.width}
-                            height={header.icon!.height}
-                          />
+                          {header?.icon?.logo && (
+                            <Image
+                              src={header.icon.logo}
+                              alt={header.icon.name || "Logo"}
+                              width={Number(header.icon.width) || 120}
+                              height={Number(header.icon.height) || 35}
+                            />
+                          )}
+                          {header?.name && <span>{header.name}</span>}
+
             <p className="text-gray-400 leading-relaxed mb-4">
               De l'agriculture durable au transport moderne : votre partenaire
               de confiance en Guinée.
             </p>
             <div className="flex gap-4">
-              {footer?.social?.map((link, index) => (
-               <Link key={`${link!.icon}${index}`} href={link!.url!} target="_blank" rel="noopener noreferrer" >
-                 <Icon data={{ ...link!.icon, size: 'small' }} className="text-muted-foreground hover:text-primary block" />
-               </Link>
-             ))}
+              {footer?.social?.map((link: any, index: any) => (
+                <Link
+                  key={`${link!.icon}${index}`}
+                  href={link!.url!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon
+                    data={{ ...link!.icon, size: "small" }}
+                    className="text-muted-foreground hover:text-primary block"
+                  />
+                </Link>
+              ))}
             </div>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-4">Navigation</h4>
             <ul className="space-y-2">
-                  {header.nav!.map((item, index) => (
-                    <li key={index}>
+                  {header?.nav?.map((item, index) => (
+                    <li key={index} className="relative">
                       <Link
-                        href={item!.href!}
-                                        onClick={(e) => handleNavClick(e, item.href)}
-                        className="text-muted-foreground hover:text-accent-foreground block duration-150">
-                        <span>{item!.label}</span>
-                        {item.isNew && (
-                  <span className="absolute -top-2 -right-8 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full">
-                    New
-                  </span>
-                )}
+                        href={item?.href || "#"}
+                        onClick={(e) => handleNavClick(e, item?.href || "#")}
+                        className="text-muted-foreground hover:text-accent-foreground block duration-150"
+                      >
+                        <span>{item?.label}</span>
+                        {item?.isNew && (
+                          <span className="absolute -top-2 -right-8 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
+                            New
+                          </span>
+                        )}
                       </Link>
                     </li>
                   ))}
@@ -114,26 +128,26 @@ export const Footer = () => {
               <li className="flex items-start gap-2">
                 <Phone className="w-5 h-5 text-primary-400 flex-shrink-0 mt-1" />
                 <a
-                  href={`tel:${contactInfo.phone}`}
+                  href={`tel:${contactInfo?.phone}`}
                   className="hover:text-primary-400 transition-colors"
                 >
-                  {contactInfo.phoneDisplay}
+                  {contactInfo?.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="w-5 h-5 text-primary-400 flex-shrink-0 mt-1" />
                 <div>
                   <a
-                    href={`mailto:${contactInfo.email}`}
+                    href={`mailto:${contactInfo?.email}`}
                     className="hover:text-primary-400 transition-colors block"
                   >
-                    {contactInfo.email}
+                    {contactInfo?.email}
                   </a>
                   <a
-                    href={`mailto:${contactInfo.emailVTC}`}
+                    href={`mailto:${contactInfo?.emailVTC}`}
                     className="hover:text-vtc-400 transition-colors text-sm block mt-1"
                   >
-                    {contactInfo.emailVTC}
+                    {contactInfo?.emailVTC}
                   </a>
                 </div>
               </li>
@@ -181,4 +195,4 @@ export const Footer = () => {
       </div>
     </footer>
   );
-}
+};

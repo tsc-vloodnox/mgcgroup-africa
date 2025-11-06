@@ -224,9 +224,12 @@ export function TextEffect({
   const segments = splitText(children, per);
   const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
 
-  const baseVariants = preset
-    ? presetVariants[preset]
-    : { container: defaultContainerVariants, item: defaultItemVariants };
+  // Ensure we always have a valid pair of variants (container + item).
+  // If `preset` is falsy or not present in `presetVariants`, fall back to defaults.
+  const baseVariants =
+    preset && presetVariants[preset]
+      ? presetVariants[preset]
+      : { container: defaultContainerVariants, item: defaultItemVariants };
 
   const stagger = defaultStaggerTimes[per] / speedReveal;
 
@@ -244,7 +247,8 @@ export function TextEffect({
 
   const computedVariants = {
     container: createVariantsWithTransition(
-      variants?.container || baseVariants.container,
+      // Use nullish coalescing to avoid attempting to read `.container` on an undefined base.
+      variants?.container ?? baseVariants.container,
       {
         staggerChildren: customStagger ?? stagger,
         delayChildren: customDelay ?? delay,
@@ -255,7 +259,7 @@ export function TextEffect({
         },
       }
     ),
-    item: createVariantsWithTransition(variants?.item || baseVariants.item, {
+    item: createVariantsWithTransition(variants?.item ?? baseVariants.item, {
       duration: baseDuration,
       ...segmentTransition,
     }),

@@ -1,7 +1,6 @@
 import type { Collection } from "tinacms";
 import { ColorPickerInput } from "../fields/color";
-import { iconSchema } from "../fields/icon";
-import { icon } from "mermaid/dist/rendering-util/rendering-elements/shapes/icon.js";
+import { iconSchema, headerIconSchema } from "../fields/icon";
 
 const Global: Collection = {
   label: "Global",
@@ -17,7 +16,7 @@ const Global: Collection = {
       label: "Header",
       name: "header",
       fields: [
-        iconSchema as any,
+        headerIconSchema as any,
         {
           type: "string",
           label: "Name",
@@ -57,6 +56,12 @@ const Global: Collection = {
               label: "Label",
               name: "label",
             },
+            {
+              type: "boolean",
+              label: "Is New",
+              name: "isNew",
+              description: "Affiche un badge 'Nouveau' sur ce lien",
+            },
           ],
         },
       ],
@@ -84,6 +89,45 @@ const Global: Collection = {
               name: "url",
             },
           ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      label: "Contact Info",
+      name: "contactInfo",
+      fields: [
+        {
+          type: "string",
+          label: "Nom",
+          name: "name",
+        },
+        {
+          type: "string",
+          label: "Rôle",
+          name: "role",
+        },
+        {
+          type: "string",
+          label: "Téléphone",
+          name: "phone",
+          description: "Format: +224620301899",
+        },
+        {
+          type: "string",
+          label: "Téléphone (Affichage)",
+          name: "phoneDisplay",
+          description: "Format: (+224) 620 30 18 99",
+        },
+        {
+          type: "string",
+          label: "Email",
+          name: "email",
+        },
+        {
+          type: "string",
+          label: "Email VTC",
+          name: "emailVTC",
         },
       ],
     },

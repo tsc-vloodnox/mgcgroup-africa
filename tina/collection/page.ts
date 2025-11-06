@@ -1,12 +1,10 @@
 import type { Collection } from 'tinacms';
-import { heroBlockSchema } from '@/components/blocks/hero';
-import { contentBlockSchema } from '@/components/blocks/content';
-import { testimonialBlockSchema } from '@/components/blocks/testimonial';
-import { featureBlockSchema } from '@/components/blocks/features';
-import { videoBlockSchema } from '@/components/blocks/video';
-import { calloutBlockSchema } from '@/components/blocks/callout';
-import { statsBlockSchema } from '@/components/blocks/stats';
-import { ctaBlockSchema } from '@/components/blocks/call-to-action';
+import { heroBlockSchema } from '../../components/blocks/hero';
+import { aboutBlockSchema } from '../../components/blocks/about';
+import { agroBlockSchema } from '../../components/blocks/agro';
+import { vtcBlockSchema } from '../../components/blocks/vtc';
+import { teamBlockSchema } from '../../components/blocks/team';
+import { ctaBlockSchema } from '../../components/blocks/cta';
 
 const Page: Collection = {
   label: 'Pages',
@@ -33,13 +31,11 @@ const Page: Collection = {
       },
       templates: [
         heroBlockSchema,
-        calloutBlockSchema,
-        featureBlockSchema,
-        statsBlockSchema,
+        aboutBlockSchema,
+        agroBlockSchema,
+        vtcBlockSchema,
+        teamBlockSchema,
         ctaBlockSchema,
-        contentBlockSchema,
-        testimonialBlockSchema,
-        videoBlockSchema,
       ],
     },
   ],

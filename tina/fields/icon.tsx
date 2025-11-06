@@ -159,3 +159,35 @@ export const iconSchema = {
     },
   ],
 };
+
+export const headerIconSchema = {
+  type: 'object',
+  label: 'Icon',
+  name: 'icon',
+  fields: [
+    {
+      type: 'string',
+      label: 'Name',
+      name: 'name',
+      description: 'Nom du logo/entreprise',
+    },
+    {
+      type: 'image',
+      label: 'Logo',
+      name: 'logo',
+      description: 'Chemin vers le logo',
+    },
+    {
+      type: 'number',
+      label: 'Width',
+      name: 'width',
+      description: 'Largeur du logo en pixels',
+    },
+    {
+      type: 'number',
+      label: 'Height',
+      name: 'height',
+      description: 'Hauteur du logo en pixels',
+    },
+  ],
+};

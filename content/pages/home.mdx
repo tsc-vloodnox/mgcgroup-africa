@@ -1,6 +1,7 @@
 ---
-title: Tina Cloud Starter
+title: MGC Group Africa SARL
 blocks:
+  # HERO SECTION
   - background: bg-gradient-to-br from-green-900 to-emerald-800
     headline: MGC Group Africa SARL
     tagline: De l'agriculture durable au transport moderne - votre partenaire de confiance en Guinée
@@ -22,117 +23,297 @@ blocks:
       alt: Agriculture durable en Guinée
     _template: hero
 
-  - background: bg-zinc-50
-    title: TinaCMS by the numbers
-    description: >-
-      TinaCMS is an open-source content management system that allows developers
-      to create and manage content for their websites and applications. It
-      provides a flexible and customizable framework for building content-driven
-      applications.
+  # NOTRE ENTREPRISE
+  - background: bg-gradient-to-br from-gray-50 to-white
+    title: Notre Entreprise
+    description: "MGC Group Africa est une entreprise diversifiée opérant dans deux secteurs stratégiques : l'agro-business et le transport moderne. Dans l'agriculture, nous renforçons le secteur local en promouvant une production biologique et durable. Dans la mobilité urbaine, nous révolutionnons le transport avec NAbHÖRAN, notre application VTC moderne. Notre engagement : fournir des services et produits de qualité tout en valorisant nos partenaires et notre communauté."
+    divisions:
+      - variant: agriculture
+        icon: "🌾"
+        title: Division Agriculture
+        content: "Production et commercialisation de produits agricoles de qualité premium : arachides, fonio, sésame, karité et huile de palme.\nNotre ferme moderne applique les meilleures pratiques agricoles durables pour garantir des produits sains et traçables."
+      - variant: vtc
+        icon: "🚗"
+        title: Division Transport - NAbHÖRAN
+        content: "Application de VTC révolutionnaire offrant des courses sécurisées, confortables et abordables à travers Conakry.\nUne flotte de véhicules modernes et des chauffeurs professionnels pour une expérience de transport exceptionnelle."
+    values:
+      - icon: "🌱"
+        title: Qualité
+        description: "Excellence dans l'agriculture et le service"
+      - icon: "♻️"
+        title: Durabilité
+        description: "Respect de l'environnement et innovation"
+      - icon: "🤝"
+        title: Partenariat Local
+        description: "Soutien aux agriculteurs et chauffeurs guinéens"
+      - icon: "🚀"
+        title: Innovation
+        description: "Technologies modernes au service du développement"
+    vision: "Devenir le leader ouest-africain de l'agro-business durable tout en révolutionnant la mobilité urbaine, créant ainsi un écosystème économique intégré qui profite à toutes les communautés que nous servons."
+    _template: about
+
+  # AGRICULTURE
+  - background: bg-gradient-to-br from-green-50 via-emerald-50 to-lime-50
+    title: Agriculture Biologique
+    description: Nos produits cultivés avec passion à Forécariah
+    products:
+      - icon: "🌽"
+        name: Maïs
+        description: Maïs jaune de qualité supérieure, cultivé de manière biologique
+        image: "https://images.pexels.com/photos/547263/pexels-photo-547263.jpeg?auto=compress&cs=tinysrgb&w=800"
+      - icon: "🍚"
+        name: Riz
+        description: Riz de qualité premium cultivé en plaines inondées
+        image: "https://images.unsplash.com/photo-1586201375761-83865001e31c"
+      - icon: "🍅"
+        name: Tomate
+        description: Tomates fraîches et juteuses, récoltées à maturité
+        image: "https://images.pexels.com/photos/1327838/pexels-photo-1327838.jpeg?auto=compress&cs=tinysrgb&w=800"
+      - icon: "🍉"
+        name: Pastèque
+        description: Pastèques sucrées et rafraîchissantes
+        image: "https://images.pexels.com/photos/1313267/pexels-photo-1313267.jpeg?auto=compress&cs=tinysrgb&w=800"
+      - icon: "🧅"
+        name: Oignon
+        description: Oignons de calibre optimal, goût prononcé
+        image: "https://images.pexels.com/photos/1306559/pexels-photo-1306559.jpeg?auto=compress&cs=tinysrgb&w=800"
+    farmInfo:
+      title: Notre Ferme à Forécariah
+      location: Forécariah, Guinée
+      description: "Située dans une région fertile, notre ferme bénéficie d'un climat optimal pour la culture de produits variés. 50 hectares cultivés avec système d'irrigation moderne."
+      image: "/images/agriculture/ferme-panorama.jpg"
+      stats:
+        - icon: "🌾"
+          label: Surface
+          value: "50 hectares"
+        - icon: "💧"
+          label: Irrigation
+          value: "Moderne"
+        - icon: "👨‍🌾"
+          label: Employés
+          value: "15+"
+        - icon: "🏗️"
+          label: Stockage
+          value: "Climatisé"
+    practices:
+      - icon: "🌱"
+        title: Agriculture Biologique
+        description: Aucun pesticide chimique, respect des cycles naturels
+      - icon: "💧"
+        title: Gestion de l'Eau
+        description: Irrigation raisonnée et recyclage des eaux de pluie
+      - icon: "🔄"
+        title: Rotation des Cultures
+        description: Préservation de la fertilité des sols
+      - icon: "🤝"
+        title: Partenariat Local
+        description: Collaboration avec les agriculteurs de la région
+    _template: agro
+
+  # VTC NABHÖRAN
+  - background: bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50
+    logo: "/images/vtc/logo-nabhoran.png"
+    title: NAbHÖRAN VTC
+    tagline: "Amène-moi (en poular)"
+    description: "NAbHÖRAN est notre application de VTC nouvelle génération qui révolutionne le transport en Guinée. Simple, sécurisée et accessible, elle connecte passagers et chauffeurs professionnels pour des trajets confortables et au meilleur prix."
     stats:
-      - stat: 12K
-        type: Stars on GitHub
-      - stat: 11K
-        type: Active Users
-      - stat: 22K
-        type: Powered Apps
-    _template: stats
-  - title: Built to cover your needs
-    description: We have a lot of features to cover your needs
-    items:
-      - icon:
-          name: BiBookOpen
-          color: orange
-          style: float
-        title: Check out the docs
-        text: >
-          Find everything you need to get started with TinaCMS in the [official
-          documentation](https://tina.io/docs/). Setup guides, API references,
-          and troubleshooting tips all in one place.
-      - icon:
-          name: BiCloud
-          color: ""
-          style: float
-        title: Try TinaCloud
-        text: >
-          Sign up for [TinaCloud](https://app.tina.io/) to enable real-time
-          editing and Git-backed content management. Follow the [getting started
-          guide](https://tina.io/docs/tina-cloud/) to set up your project.
-      - icon:
-          name: BiLogoDiscordAlt
-          color: ""
-          style: float
-        title: Get support from Discord
-        text: >
-          Need help? Ask questions and get support from the community in our
-          [Discord server](https://discord.com/invite/zumN63Ybpf). Whether
-          you’re troubleshooting or looking for best practices, our team and
-          users are there to help.
-    _template: features
-  - title: "Build by makers, loved by thousand developers"
-    description: >-
-      Gemini is evolving to be more than just the models. It supports an entire
-      to the APIs and platforms helping developers and businesses innovate.
+      - icon: "👥"
+        value: "10 000+"
+        label: "Utilisateurs actifs"
+      - icon: "🚗"
+        value: "500+"
+        label: "Chauffeurs partenaires"
+      - icon: "🏙️"
+        value: "3"
+        label: "Villes couvertes"
+      - icon: "📊"
+        value: "50 000+"
+        label: "Courses effectuées"
+      - icon: "⭐"
+        value: "4.8/5"
+        label: "Note moyenne"
+      - icon: "🕐"
+        value: "24/7"
+        label: "Service disponible"
+    features:
+      - icon: "📱"
+        title: Application intuitive
+        description: Interface simple et fluide en français. Réservez votre course en quelques secondes sans complexité.
+      - icon: "🚗"
+        title: Chauffeurs vérifiés
+        description: Conducteurs professionnels formés et contrôlés. Permis valide, casier judiciaire vérifié, formation client.
+      - icon: "💳"
+        title: Paiement flexible
+        description: Espèces, Orange Money, MTN Money. Choisissez votre mode de paiement préféré en toute simplicité.
+      - icon: "🛡️"
+        title: Sécurité garantie
+        description: "Traçabilité GPS en temps réel, partage de trajet avec vos proches, assistance 24/7."
+      - icon: "⭐"
+        title: Prix transparents
+        description: Tarifs compétitifs affichés avant la course. Pas de surprise, pas de négociation.
+      - icon: "⚡"
+        title: Service rapide
+        description: Véhicule disponible en moins de 5 minutes en moyenne. Large flotte dans toute la ville.
+    categories:
+      - icon: "🚗"
+        name: NAbHÖRAN Eco
+        description: Option économique pour vos déplacements quotidiens
+        capacity: "1-3 passagers"
+        features: "Climatisation • Confort standard"
+      - icon: "🚙"
+        name: NAbHÖRAN Comfort
+        description: Véhicules premium pour plus de confort
+        capacity: "1-4 passagers"
+        features: "Climatisation • Sièges cuir • Wi-Fi à bord"
+      - icon: "🚐"
+        name: NAbHÖRAN XL
+        description: Pour les groupes ou les bagages volumineux
+        capacity: "5-7 passagers"
+        features: "Grand coffre • Espace XXL • Idéal familles"
     testimonials:
-      - quote: >-
-          Gosh! Most CMSs are like, the worst. TinaCMS? It’s pretty much the
-          liger of content management—majestic, powerful, and totally awesome.
-        author: Napoleon Dynamite AI
-        role: Meme-Fueled CTO
-        avatar: /uploads/testimonials/napoleon.webp
-      - quote: >-
-          Editing content used to feel like defusing a bomb. TinaCMS made it
-          feel like playing Mario Kart—fun, fast, and kinda addictive.
-        author: DevRel Luigi
-        role: Pixelated Evangelist of Speed
-        avatar: /uploads/testimonials/luigi.webp
-      - quote: >-
-          Our marketing team cried tears of joy. Actual tears. TinaCMS gave them
-          real-time editing like it was NBD.
-        author: Head of Hype @FakeCorp
-        role: Vibes Architect
-        avatar: /uploads/testimonials/24.webp
-      - quote: >-
-          I once tried to build a CMS from scratch. Then I met Tina. She's
-          prettier, smarter, and doesn't crash at 3AM.
-        author: Brogrammer Dan
-        role: Lead Coffee-to-Code Transpiler
-        avatar: /uploads/testimonials/3.webp
-      - quote: >-
-          My boss thinks I’m a genius now. All I did was install TinaCMS and sip
-          coffee.
-        author: Totally Not A Junior Dev
-        role: Senior Coffee Optimization Engineer
-        avatar: /uploads/testimonials/50.webp
-      - quote: >-
-          TinaCMS turned my spaghetti content into a Michelin-starred
-          experience.
-        author: Chef Coder
-        role: Culinary Code Alchemist
-        avatar: /uploads/testimonials/8.webp
-      - quote: >-
-          We replaced our enterprise CMS with Tina. Nobody noticed—except the
-          devs, who high-fived for 3 hours straight.
-        author: Director of ChillOps
-        role: VP of Zero-Outage Zen
-        avatar: /uploads/testimonials/70.webp
-      - quote: I asked ChatGPT for the best CMS. It said Tina. I don’t question gods.
-        author: GPT Whisperer
-        role: AI Summoner-in-Chief
-        avatar: /uploads/testimonials/29.webp
-      - quote: >-
-          TinaCMS is like having a content butler—polite, efficient, and always
-          in draft mode.
-        author: Lady Markdownsworth
-        role: Markdown Royalty and CMS Whisperer
-        avatar: /uploads/testimonials/4.webp
-      - quote: >-
-          Our site used to be haunted by broken previews. TinaCMS exorcised the
-          bugs.
-        author: Paranormal Webtivity Expert
-        role: Digital Exorcist
-        avatar: /uploads/testimonials/92.webp
-    _template: testimonial
+      - quote: "NAbHÖRAN a changé ma vie à Conakry. Plus besoin de négocier les prix, c'est rapide et sûr !"
+        author: Aminata S.
+        role: Utilisatrice depuis 6 mois
+        avatar: "/images/vtc/testimonials/user1.jpg"
+        rating: 5
+      - quote: "Je gagne plus qu'avant et je gère mon emploi du temps. Excellent programme !"
+        author: Ibrahima K.
+        role: Chauffeur partenaire
+        avatar: "/images/vtc/testimonials/user2.jpg"
+        rating: 5
+    driverProgram:
+      title: Vous êtes chauffeur ?
+      description: Rejoignez notre réseau et générez des revenus avec votre véhicule
+      ctaText: Devenir chauffeur partenaire
+      ctaLink: "#contact"
+      benefits:
+        - icon: "💰"
+          title: Revenus attractifs
+        - icon: "⏰"
+          title: Flexibilité totale
+        - icon: "🎓"
+          title: Accompagnement
+        - icon: "🛡️"
+          title: Assurance
+    downloadLinks:
+      ios: "https://apps.apple.com/app/nabhoran"
+      android: "https://play.google.com/store/apps/nabhoran"
+    _template: vtc
+
+# ÉQUIPE ET GOUVERNANCE
+  - background: bg-gradient-to-br from-slate-50 via-zinc-50 to-gray-50
+    title: Notre Équipe
+    description: Une organisation structurée pour l'excellence opérationnelle
+    
+    leadership:
+      - name: Mohamed Gomez CONDE
+        role: Directeur Général
+        icon:
+          name: BiUser
+          color: blue
+        responsibilities:
+          - Piloter la stratégie générale validée par les associés
+          - Superviser l'ensemble des opérations
+          - Présider le Comité d'Orientation Stratégique
+        avatar: "/uploads/team/mg-conde.jpg"
+        
+      - name: Hadja Mariame Ciré CONDE
+        role: Directrice Générale Adjointe
+        icon:
+          name: BiUser
+          color: purple
+        responsibilities:
+          - Coordination générale et supervision des opérations de la ferme
+          - Représenter l'entreprise auprès des partenaires
+        avatar: "/images/team/hmc-conde.jpg"
+        
+      - name: Tiguidanké CONDE
+        role: Directrice Administrative et Financière
+        icon:
+          name: BiUser
+          color: green
+        responsibilities:
+          - Élaborer le budget, suivre les dépenses
+          - Mettre en place des procédures de contrôle interne
+          - Gérer les contrats et la paie
+        avatar: "/images/team/t-conde.jpg"
+        
+      - name: Dr. Mamadou Saliou BAH
+        role: Directeur des Opérations
+        icon:
+          name: BiUser
+          color: orange
+        responsibilities:
+          - Coordination globale des activités terrain
+          - Relais entre équipe interne et décideurs
+          - Approuver les demandes de déplacement
+        avatar: "/images/team/ms-bah.jpg"
+    
+    staff:
+      - name: Mamy Yoto Bangoura
+        role: Assistante de Direction
+        location: Conakry
+        icon:
+          name: BiUser
+          color: pink
+        responsibilities:
+          - Gérer l'agenda du DG
+          - Organiser les réunions des comités
+          - Rédiger et archiver les PV
+        avatar: "/images/team/my-bangoura.jpg"
+        
+      - name: Gouressy KALOGA
+        role: Superviseur Terrain
+        location: Conakry/Forécariah
+        icon:
+          name: BiUser
+          color: teal
+        responsibilities:
+          - Communication entre siège et ferme
+          - Suivre le plan de production
+          - Organiser le transport et les livraisons
+        avatar: "/images/team/g-kaloga.jpg"
+        
+      - name: Ibrahima Kaba
+        role: Comptable
+        location: Conakry
+        icon:
+          name: BiUser
+          color: indigo
+        responsibilities:
+          - Enregistrer les opérations comptables quotidiennes
+          - Gérer la caisse
+          - Produire un rapport hebdomadaire de dépenses
+        avatar: "/images/team/i-kaba.jpg"
+    
+    committees:
+      - name: COS - Comité d'Orientation Stratégique
+        icon:
+          name: BiBookmark
+          color: blue
+        president: Directeur Général
+        frequency: 2e jeudi de juin et décembre
+        objective: Valider les grands axes d'investissement et de développement
+        
+      - name: CO - Comité Opérationnel
+        icon:
+          name: BiBookmark
+          color: purple
+        president: Directeur des opérations & DGA
+        frequency: Premier mardi de chaque mois
+        objective: Suivi des opérations et coordination inter-services
+        
+      - name: CE - Comité d'Exécution
+        icon:
+          name: BiBookmark
+          color: green
+        president: DGA et/ou DAAF
+        frequency: Chaque vendredi
+        objective: Bilan hebdomadaire et planification des tâches
+    
+    _template: team
+
+  # CONTACT / CTA FINAL
   - title: Contactez-nous
     description: Une question ? Un projet ? Parlons-en ensemble
     actions:
@@ -141,11 +322,9 @@ blocks:
         icon:
           name: BiEnvelope
           color: white
-          style: ""
         link: "mailto:contact@mgcgroupafrica.com"
       - label: Appeler
         type: link
         link: "tel:+224620301899"
     _template: cta
 ---
- 
