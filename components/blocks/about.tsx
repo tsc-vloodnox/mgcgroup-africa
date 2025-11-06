@@ -76,7 +76,7 @@ export const About = ({ data }: { data: PageBlocksAbout }) => {
                 <div
                   key={index}
                   data-tina-field={tinaField(value)}
-                  className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+                  className="rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
                 >
                   <div className="text-5xl mb-4">{value?.icon}</div>
                   <h3 className="text-xl font-bold text-gray-900 mb-3">{value?.title}</h3>
