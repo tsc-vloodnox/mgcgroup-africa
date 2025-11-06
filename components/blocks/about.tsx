@@ -5,30 +5,6 @@ import type { Template } from 'tinacms';
 import { tinaField } from 'tinacms/dist/react';
 import { PageBlocksAbout } from '../../tina/__generated__/types';
 import { Section, sectionBlockSchemaField } from '../layout/section';
-import { AnimatedGroup } from '../motion-primitives/animated-group';
-import { TextEffect } from '../motion-primitives/text-effect';
-import { Transition } from 'motion/react';
-
-const fadeInVariants = {
-  container: {
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  },
-  item: {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-      } as Transition,
-    },
-  },
-};
 
 export const About = ({ data }: { data: PageBlocksAbout }) => {
   return (
@@ -39,32 +15,23 @@ export const About = ({ data }: { data: PageBlocksAbout }) => {
           <div className="text-center mb-16">
             {data.title && (
               <div data-tina-field={tinaField(data, 'title')}>
-                <TextEffect
-                  preset="fade"
-                  as="h2"
-                  className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
-                >
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 transition-opacity duration-500">
                   {data.title}
-                </TextEffect>
+                </h2>
               </div>
             )}
             {data.description && (
               <div data-tina-field={tinaField(data, 'description')}>
-                <TextEffect
-                  preset="fade"
-                  delay={0.2}
-                  as="p"
-                  className="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed"
-                >
+                <p className="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed transition-opacity duration-500">
                   {data.description}
-                </TextEffect>
+                </p>
               </div>
             )}
           </div>
 
           {/* Divisions Grid */}
           {data.divisions && data.divisions.length > 0 && (
-            <AnimatedGroup variants={fadeInVariants} className="grid md:grid-cols-2 gap-12 mb-16">
+            <div className="grid md:grid-cols-2 gap-12 mb-16">
               {data.divisions.map((division, index) => (
                 <div
                   key={index}
@@ -99,15 +66,12 @@ export const About = ({ data }: { data: PageBlocksAbout }) => {
                   </div>
                 </div>
               ))}
-            </AnimatedGroup>
+            </div>
           )}
 
           {/* Values Grid */}
           {data.values && data.values.length > 0 && (
-            <AnimatedGroup
-              variants={fadeInVariants}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16"
-            >
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
               {data.values.map((value, index) => (
                 <div
                   key={index}
@@ -119,12 +83,12 @@ export const About = ({ data }: { data: PageBlocksAbout }) => {
                   <p className="text-gray-600 leading-relaxed">{value?.description}</p>
                 </div>
               ))}
-            </AnimatedGroup>
+            </div>
           )}
 
           {/* Vision Section */}
           {data.vision && (
-            <AnimatedGroup variants={fadeInVariants}>
+            <div>
               <div
                 data-tina-field={tinaField(data, 'vision')}
                 className="bg-gradient-to-r from-agri-500 via-accent-500 to-vtc-500 rounded-2xl p-12 text-center text-white shadow-2xl"
@@ -132,7 +96,7 @@ export const About = ({ data }: { data: PageBlocksAbout }) => {
                 <h3 className="font-display font-bold text-3xl mb-4">Notre Vision</h3>
                 <p className="text-lg max-w-3xl mx-auto leading-relaxed">{data.vision}</p>
               </div>
-            </AnimatedGroup>
+            </div>
           )}
         </div>
       </section>

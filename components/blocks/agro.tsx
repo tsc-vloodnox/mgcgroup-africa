@@ -6,32 +6,6 @@ import { tinaField } from 'tinacms/dist/react';
 import Image from 'next/image';
 import { PageBlocksAgro } from '../../tina/__generated__/types';
 import { Section, sectionBlockSchemaField } from '../layout/section';
-import { AnimatedGroup } from '../motion-primitives/animated-group';
-import { TextEffect } from '../motion-primitives/text-effect';
-import { Transition } from 'motion/react';
-
-const fadeInVariants = {
-  container: {
-    visible: {
-      transition: {
-        staggerChildren: 0.12,
-      },
-    },
-  },
-  item: {
-    hidden: { opacity: 0, scale: 0.9, y: 30 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 80,
-        damping: 15,
-      } as Transition,
-    },
-  },
-};
 
 export const Agro = ({ data }: { data: PageBlocksAgro }) => {
   return (
@@ -42,35 +16,23 @@ export const Agro = ({ data }: { data: PageBlocksAgro }) => {
           <div className="text-center mb-16">
             {data.title && (
               <div data-tina-field={tinaField(data, 'title')}>
-                <TextEffect
-                  preset="fade"
-                  as="h2"
-                  className="text-4xl md:text-6xl font-bold text-gray-900 mb-6"
-                >
+                <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 transition-opacity duration-500">
                   {data.title}
-                </TextEffect>
+                </h2>
               </div>
             )}
             {data.description && (
               <div data-tina-field={tinaField(data, 'description')}>
-                <TextEffect
-                  preset="fade"
-                  delay={0.2}
-                  as="p"
-                  className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto"
-                >
+                <p className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto transition-opacity duration-500">
                   {data.description}
-                </TextEffect>
+                </p>
               </div>
             )}
           </div>
 
           {/* Products Grid */}
           {data.products && data.products.length > 0 && (
-            <AnimatedGroup
-              variants={fadeInVariants}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20"
-            >
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
               {data.products.map((product, index) => (
                 <div
                   key={index}
@@ -114,13 +76,13 @@ export const Agro = ({ data }: { data: PageBlocksAgro }) => {
                   <div className="absolute bottom-0 right-0 w-20 h-20 bg-gradient-to-tl from-green-500/20 to-transparent rounded-tl-full" />
                 </div>
               ))}
-            </AnimatedGroup>
+            </div>
           )}
 
           {/* Farm Info Section */}
           {data.farmInfo && (
             <div className="mt-20">
-              <AnimatedGroup variants={fadeInVariants}>
+              <div>
                 <div className="bg-gradient-to-br from-green-900 to-emerald-800 rounded-3xl overflow-hidden shadow-2xl">
                   <div className="grid md:grid-cols-2 gap-0">
                     {/* Left: Farm Image */}
@@ -179,7 +141,7 @@ export const Agro = ({ data }: { data: PageBlocksAgro }) => {
                     </div>
                   </div>
                 </div>
-              </AnimatedGroup>
+              </div>
             </div>
           )}
 
@@ -189,10 +151,7 @@ export const Agro = ({ data }: { data: PageBlocksAgro }) => {
               <h3 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">
                 Nos Pratiques Durables
               </h3>
-              <AnimatedGroup
-                variants={fadeInVariants}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-              >
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {data.practices.map((practice, index) => (
                   <div
                     key={index}
@@ -210,7 +169,7 @@ export const Agro = ({ data }: { data: PageBlocksAgro }) => {
                     </p>
                   </div>
                 ))}
-              </AnimatedGroup>
+              </div>
             </div>
           )}
         </div>

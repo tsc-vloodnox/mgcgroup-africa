@@ -5,45 +5,13 @@ import Link from 'next/link';
 import * as React from 'react';
 import type { Template } from 'tinacms';
 import { tinaField } from 'tinacms/dist/react';
-import { PageBlocksHero, PageBlocksHeroImage } from '../../tina/__generated__/types';
+import { PageBlocksHero } from '../../tina/__generated__/types';
 import { Icon } from '../icon';
 import { Section, sectionBlockSchemaField } from '../layout/section';
-import { AnimatedGroup } from '../motion-primitives/animated-group';
-// import { Highlighter } from '@/components/ui/highlighter';
-import { MorphingText } from '@/components/ui/morphing-text';
-import { Transition } from 'motion/react';
-
-const transitionVariants = {
-  container: {
-    visible: {
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.75,
-      },
-    },
-  },
-  item: {
-    hidden: {
-      opacity: 0,
-      filter: 'blur(12px)',
-      y: 12,
-    },
-    visible: {
-      opacity: 1,
-      filter: 'blur(0px)',
-      y: 0,
-      transition: {
-        type: 'spring',
-        bounce: 0.3,
-        duration: 1.5,
-      } as Transition,
-    },
-  },
-};
 
 export const Hero = ({ data }: { data: PageBlocksHero }) => {
-  // Textes pour le morphing effect (MGC GROUP AFRICA SARL)
-  const morphingTexts = ['MGC', 'group', 'AFRICA', 'sarl'];
+  // Textes pour l'affichage du nom
+  const companyName = ['MGC', 'group', 'AFRICA', 'sarl'];
 
   // Extraction du style de gradient pour l'overlay
   let gradientStyle: React.CSSProperties | undefined = undefined;
@@ -85,16 +53,26 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
       )}
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 py-20 text-center">
-        {/* Headline avec MorphingText */}
+        {/* Headline */}
         {data.headline && (
-          <div className="mb-8 animate-fade-in" data-tina-field={tinaField(data, 'headline')}>
+          <div 
+            className="mb-8 animate-fade-in" 
+            data-tina-field={tinaField(data, 'headline')}
+          >
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-              <MorphingText texts={morphingTexts} />
+              {companyName.map((text, index) => (
+                <span 
+                  key={text} 
+                  className={`inline-block ${index > 0 ? 'ml-3' : ''}`}
+                >
+                  {text}
+                </span>
+              ))}
             </h1>
           </div>
         )}
 
-        {/* Tagline avec Highlighter pour "agriculture durable" et "transport moderne" */}
+        {/* Tagline */}
         {data.tagline && (
           <div className="mb-8" data-tina-field={tinaField(data, 'tagline')}>
             <p className="font-bold text-2xl md:text-2xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
@@ -104,7 +82,7 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
         )}
 
         {/* Actions / CTAs */}
-        <AnimatedGroup variants={transitionVariants} className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12">
           {data.actions &&
             data.actions.map((action) => (
               <div key={action!.label} data-tina-field={tinaField(action)}>
@@ -122,10 +100,10 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
                 </Link>
               </div>
             ))}
-        </AnimatedGroup>
+        </div>
       </div>
 
-      {/* Scroll indicator animé */}
+      {/* Scroll indicator avec animation CSS native */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
         <div className="w-6 h-10 border-2 border-white rounded-full flex items-start justify-center p-2">
           <div className="w-1 h-3 bg-white rounded-full animate-pulse"></div>
@@ -168,7 +146,7 @@ export const heroBlockSchema: Template = {
       type: 'string',
       label: 'Headline',
       name: 'headline',
-      description: 'Titre principal (sera affiché avec effet morphing)',
+      description: 'Titre principal',
     },
     {
       type: 'string',
@@ -177,7 +155,6 @@ export const heroBlockSchema: Template = {
       ui: {
         component: 'textarea',
       },
-      description: 'Sous-titre avec highlights automatiques sur "agriculture durable" et "transport moderne"',
     },
     {
       label: 'Actions / CTAs',
