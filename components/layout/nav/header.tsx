@@ -81,7 +81,7 @@ export const Header = () => {
                       >
                         <span>{item?.label}</span>
                         {item?.isNew && (
-                          <span className="absolute -top-2 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
+                          <span className="absolute -top-2 bg-[#3b82f6] text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
                             New
                           </span>
                         )}
