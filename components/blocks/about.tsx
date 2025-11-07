@@ -44,7 +44,7 @@ export const About = ({ data }: { data: PageBlocksAbout }) => {
                 >
                   {/* Icon */}
                   <div
-                    className={`w-16 h-16 rounded-xl flex items-center justify-center text-white text-3xl mb-6 ${
+                    className={`w-16 h-16 rounded-xl flex items-center justify-center text-3xl mb-6 ${
                       division?.variant === 'agriculture' ? 'bg-agri-500' : 'bg-vtc-500'
                     }`}
                   >
