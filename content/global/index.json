@@ -3,8 +3,8 @@
     "icon": {
       "name": "MGC Group Africa",
       "logo": "/uploads/logo-mgc.png",
-      "width": "120",
-      "height": "35"
+      "width": 80,
+      "height": 30
     },
     "name": "MGC Group Africa",
     "color": "default",
@@ -59,12 +59,12 @@
     ]
   },
   "contactInfo": {
-  "name": "Conde Tiguidanké",
-  "role": "Directrice Générale",
-  "phone": "+224620301899",
-  "phoneDisplay": "(+224) 620 30 18 99",
-  "email": "contact@mgcgroupafrica.com",
-  "emailVTC": "nabhoran@mgcgroupafrica.com"
+    "name": "Conde Tiguidanké",
+    "role": "Directrice Générale",
+    "phone": "+224620301899",
+    "phoneDisplay": "(+224) 620 30 18 99",
+    "email": "contact@mgcgroupafrica.com",
+    "emailVTC": "nabhoran@mgcgroupafrica.com"
   },
   "theme": {
     "color": "blue",
