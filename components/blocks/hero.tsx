@@ -8,10 +8,11 @@ import { tinaField } from 'tinacms/dist/react';
 import { PageBlocksHero } from '../../tina/__generated__/types';
 import { Icon } from '../icon';
 import { Section, sectionBlockSchemaField } from '../layout/section';
+import { MorphingText } from '../ui/morphing-text';
 
 export const Hero = ({ data }: { data: PageBlocksHero }) => {
   // Textes pour l'affichage du nom
-  const companyName = ['MGC', 'group', 'AFRICA', 'sarl'];
+  const companyName = data.headline ? data.headline.split(' ') : ['MGC', 'group', 'AFRICA', 'sarl'];
 
   // Extraction du style de gradient pour l'overlay
   let gradientStyle: React.CSSProperties | undefined = undefined;
@@ -60,14 +61,7 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
             data-tina-field={tinaField(data, 'headline')}
           >
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-              {companyName.map((text, index) => (
-                <span 
-                  key={text} 
-                  className={`inline-block ${index > 0 ? 'ml-3' : ''}`}
-                >
-                  {text}
-                </span>
-              ))}
+              <MorphingText texts={companyName} />
             </h1>
           </div>
         )}
