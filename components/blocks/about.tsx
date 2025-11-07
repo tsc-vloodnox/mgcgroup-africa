@@ -91,7 +91,7 @@ export const About = ({ data }: { data: PageBlocksAbout }) => {
             <div>
               <div
                 data-tina-field={tinaField(data, 'vision')}
-                className="bg-gradient-to-r from-agri-500 via-accent-500 to-vtc-500 rounded-2xl p-12 text-center text-white shadow-2xl"
+                className="bg-gradient-to-r from-agri-500 via-accent-500 to-vtc-500 rounded-2xl p-12 text-center shadow-2xl"
               >
                 <h3 className="font-display font-bold text-3xl mb-4">Notre Vision</h3>
                 <p className="text-lg max-w-3xl mx-auto leading-relaxed">{data.vision}</p>
