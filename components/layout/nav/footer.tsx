@@ -70,7 +70,7 @@ export const Footer = () => {
                       >
                         <span>{item?.label}</span>
                         {item?.isNew && (
-                          <span className="absolute -top-2 -right-8 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
+                          <span className="absolute -top-2 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
                             New
                           </span>
                         )}
