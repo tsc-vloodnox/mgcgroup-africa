@@ -1,6 +1,7 @@
 "use client";
 import React, { ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Icon } from "../../icon";
 import { useLayout } from "../layout-context";
@@ -19,6 +20,13 @@ export const Footer = () => {
   ];
 
   const currentYear = new Date().getFullYear();
+
+  const pathname = usePathname();
+  const isActive = (href?: string) => {
+    if (!href) return false;
+    if (href === "/") return pathname === "/";
+    return pathname?.startsWith(href);
+  };
 
   return (
     <footer className="bg-gray-900 text-gray-300">
@@ -59,16 +67,24 @@ export const Footer = () => {
           <div>
             <h4 className="text-white font-semibold mb-4">Navigation</h4>
             <ul className="space-y-2">
-              {navItems.map((item, index) => (
-                <li key={index} className="relative">
-                  <Link
-                    href={item?.href || "/"}
-                    className="text-muted-foreground hover:text-accent-foreground block duration-150"
-                  >
-                    <span>{item?.label}</span>
-                  </Link>
-                </li>
-              ))}
+              {navItems.map((item, index) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={index} className="relative">
+                    <Link
+                      href={item?.href || "/"}
+                      className={`block duration-150 transition-colors px-1 py-0.5 ${
+                        active
+                          ? "text-accent-foreground font-semibold"
+                          : "text-muted-foreground hover:text-accent-foreground"
+                      }`}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      <span>{item?.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

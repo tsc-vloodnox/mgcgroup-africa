@@ -2,6 +2,7 @@
 
 import React, { ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLayout } from "../layout-context";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
@@ -19,6 +20,14 @@ export const Header = () => {
   ];
 
   const [menuState, setMenuState] = React.useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href?: string) => {
+    if (!href) return false;
+    // treat root specially
+    if (href === "/") return pathname === "/";
+    return pathname?.startsWith(href);
+  };
 
   if (!header) return null;
 
@@ -68,16 +77,24 @@ export const Header = () => {
 
               <div className="hidden lg:block">
                 <ul className="flex gap-8 text-sm">
-                  {navItems.map((item, index) => (
-                    <li key={index} className="relative">
-                      <Link
-                        href={item?.href || "/"}
-                        className="text-muted-foreground hover:text-accent-foreground block duration-150"
-                      >
-                        <span>{item?.label}</span>
-                      </Link>
-                    </li>
-                  ))}
+                  {navItems.map((item, index) => {
+                    const active = isActive(item.href);
+                    return (
+                      <li key={index} className="relative">
+                        <Link
+                          href={item?.href || "/"}
+                          className={`block duration-150 transition-colors px-1 py-0.5 ${
+                            active
+                              ? "text-accent-foreground font-semibold underline decoration-accent-foreground underline-offset-4"
+                              : "text-muted-foreground hover:text-accent-foreground hover:underline hover:underline-offset-4"
+                          }`}
+                          aria-current={active ? "page" : undefined}
+                        >
+                          <span>{item?.label}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
@@ -89,16 +106,24 @@ export const Header = () => {
             >
               <div className="lg:hidden">
                 <ul className="space-y-6 text-base">
-                  {navItems.map((item, index) => (
-                    <li key={index} className="relative">
-                      <Link
-                        href={item?.href || "/"}
-                        className="text-muted-foreground hover:text-accent-foreground block duration-150"
-                      >
-                        <span>{item?.label}</span>
-                      </Link>
-                    </li>
-                  ))}
+                  {navItems.map((item, index) => {
+                    const active = isActive(item.href);
+                    return (
+                      <li key={index} className="relative">
+                        <Link
+                          href={item?.href || "/"}
+                          className={`block duration-150 transition-colors px-1 py-1 ${
+                            active
+                              ? "text-accent-foreground font-semibold"
+                              : "text-muted-foreground hover:text-accent-foreground"
+                          }`}
+                          aria-current={active ? "page" : undefined}
+                        >
+                          <span>{item?.label}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
