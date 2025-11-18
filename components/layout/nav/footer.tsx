@@ -10,6 +10,14 @@ export const Footer = () => {
   const { globalSettings } = useLayout();
   const { header, footer, contactInfo } = globalSettings!;
 
+  const navItems = [
+    { label: "Accueil", href: "/" },
+    { label: "Agriculture", href: "/agriculture" },
+    { label: "NAbHÖRAN VTC", href: "/vtc" },
+    { label: "Notre Équipe", href: "/equipe" },
+    { label: "Contact", href: "/contact" },
+  ];
+
   const currentYear = new Date().getFullYear();
 
   return (
@@ -51,18 +59,13 @@ export const Footer = () => {
           <div>
             <h4 className="text-white font-semibold mb-4">Navigation</h4>
             <ul className="space-y-2">
-              {header?.nav?.map((item, index) => (
+              {navItems.map((item, index) => (
                 <li key={index} className="relative">
                   <Link
                     href={item?.href || "/"}
                     className="text-muted-foreground hover:text-accent-foreground block duration-150"
                   >
                     <span>{item?.label}</span>
-                    {item?.isNew && (
-                      <span className="absolute -top-2 bg-[#3b82f6] text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
-                        New
-                      </span>
-                    )}
                   </Link>
                 </li>
               ))}

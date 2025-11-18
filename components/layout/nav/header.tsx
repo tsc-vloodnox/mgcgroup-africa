@@ -10,6 +10,14 @@ export const Header = () => {
   const { globalSettings } = useLayout();
   const header = globalSettings?.header;
 
+  const navItems = [
+    { label: "Accueil", href: "/" },
+    { label: "Agriculture", href: "/agriculture" },
+    { label: "NAbHÖRAN VTC", href: "/vtc" },
+    { label: "Notre Équipe", href: "/equipe" },
+    { label: "Contact", href: "/contact" },
+  ];
+
   const [menuState, setMenuState] = React.useState(false);
 
   if (!header) return null;
@@ -60,18 +68,13 @@ export const Header = () => {
 
               <div className="hidden lg:block">
                 <ul className="flex gap-8 text-sm">
-                  {header.nav?.map((item, index) => (
+                  {navItems.map((item, index) => (
                     <li key={index} className="relative">
                       <Link
                         href={item?.href || "/"}
                         className="text-muted-foreground hover:text-accent-foreground block duration-150"
                       >
                         <span>{item?.label}</span>
-                        {item?.isNew && (
-                          <span className="absolute -top-2 bg-[#3b82f6] text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
-                            New
-                          </span>
-                        )}
                       </Link>
                     </li>
                   ))}
@@ -86,18 +89,13 @@ export const Header = () => {
             >
               <div className="lg:hidden">
                 <ul className="space-y-6 text-base">
-                  {header.nav?.map((item, index) => (
+                  {navItems.map((item, index) => (
                     <li key={index} className="relative">
                       <Link
                         href={item?.href || "/"}
                         className="text-muted-foreground hover:text-accent-foreground block duration-150"
                       >
                         <span>{item?.label}</span>
-                        {item?.isNew && (
-                          <span className="ml-2 bg-vtc-500 text-white text-xs px-2 py-0.5 rounded-full">
-                            New
-                          </span>
-                        )}
                       </Link>
                     </li>
                   ))}
