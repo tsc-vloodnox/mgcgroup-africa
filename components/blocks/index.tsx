@@ -7,22 +7,7 @@ import { Vtc } from "./vtc";
 import { Team } from "./team";
 import { Cta } from "./cta";
 
-export const Blocks = (props: Omit<Page, "id" | "_sys" | "_values">) => {
-  if (!props.blocks) return null;
-  return (
-    <>
-      {props.blocks.map(function (block, i) {
-        return (
-          <div key={i} data-tina-field={tinaField(block)}>
-            <Block {...block} />
-          </div>
-        );
-      })}
-    </>
-  );
-};
-
-const Block = (block: PageBlocks) => {
+export const Block = (block: PageBlocks) => {
   switch (block.__typename) {
     case "PageBlocksHero":
       return <Hero data={block} />;
@@ -39,4 +24,20 @@ const Block = (block: PageBlocks) => {
     default:
       return null;
   }
+};
+
+// Composant Blocks pour afficher plusieurs blocks (homepage)
+export const Blocks = ({ blocks }: { blocks?: PageBlocks[] }) => {
+  if (!blocks) return null;
+  return (
+    <>
+      {blocks.map(function (block, i) {
+        return (
+          <div key={i} data-tina-field={tinaField(block)}>
+            <Block {...block} />
+          </div>
+        );
+      })}
+    </>
+  );
 };

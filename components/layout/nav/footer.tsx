@@ -12,30 +12,20 @@ export const Footer = () => {
 
   const currentYear = new Date().getFullYear();
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
-                          {header?.icon?.logo && (
-                            <Image
-                              src={header.icon.logo}
-                              alt={header.icon.name || "Logo"}
-                              width={Number(header.icon.width) || 120}
-                              height={Number(header.icon.height) || 35}
-                            />
-                          )}
-                          {header?.name && <span>{header.name}</span>}
+            {header?.icon?.logo && (
+              <Image
+                src={header.icon.logo}
+                alt={header.icon.name || "Logo"}
+                width={Number(header.icon.width) || 120}
+                height={Number(header.icon.height) || 35}
+              />
+            )}
+            {header?.name && <span>{header.name}</span>}
 
             <p className="text-gray-400 leading-relaxed mb-4">
               De l'agriculture durable au transport moderne : votre partenaire
@@ -61,22 +51,21 @@ export const Footer = () => {
           <div>
             <h4 className="text-white font-semibold mb-4">Navigation</h4>
             <ul className="space-y-2">
-                  {header?.nav?.map((item, index) => (
-                    <li key={index} className="relative">
-                      <Link
-                        href={item?.href || "#"}
-                        onClick={(e) => handleNavClick(e, item?.href || "#")}
-                        className="text-muted-foreground hover:text-accent-foreground block duration-150"
-                      >
-                        <span>{item?.label}</span>
-                        {item?.isNew && (
-                          <span className="absolute -top-2 bg-[#3b82f6] text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
-                            New
-                          </span>
-                        )}
-                      </Link>
-                    </li>
-                  ))}
+              {header?.nav?.map((item, index) => (
+                <li key={index} className="relative">
+                  <Link
+                    href={item?.href || "/"}
+                    className="text-muted-foreground hover:text-accent-foreground block duration-150"
+                  >
+                    <span>{item?.label}</span>
+                    {item?.isNew && (
+                      <span className="absolute -top-2 bg-[#3b82f6] text-white text-xs px-2 py-0.5 rounded-full whitespace-nowrap">
+                        New
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -85,8 +74,7 @@ export const Footer = () => {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="#produits"
-                  onClick={(e) => handleNavClick(e, "#produits")}
+                  href="/agriculture"
                   className="hover:text-primary-400 transition-colors"
                 >
                   Agriculture Bio
@@ -94,8 +82,7 @@ export const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#vtc"
-                  onClick={(e) => handleNavClick(e, "#vtc")}
+                  href="/vtc"
                   className="hover:text-vtc-400 transition-colors"
                 >
                   NAbHÖRAN VTC
@@ -103,8 +90,7 @@ export const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#vtc"
-                  onClick={(e) => handleNavClick(e, "#vtc")}
+                  href="/vtc"
                   className="hover:text-vtc-400 transition-colors"
                 >
                   Devenir Chauffeur
@@ -112,8 +98,7 @@ export const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#contact"
-                  onClick={(e) => handleNavClick(e, "#contact")}
+                  href="/contact"
                   className="hover:text-primary-400 transition-colors"
                 >
                   Partenariats

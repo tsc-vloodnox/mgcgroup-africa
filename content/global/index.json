@@ -10,28 +10,24 @@
     "color": "default",
     "nav": [
       {
-        "href": "#accueil",
+        "href": "/",
         "label": "Accueil"
       },
       {
-        "href": "#entreprise",
-        "label": "Notre Entreprise"
-      },
-      {
-        "href": "#agriculture",
+        "href": "/agriculture",
         "label": "Agriculture"
       },
       {
-        "href": "#vtc",
+        "href": "/vtc",
         "label": "NAbHÖRAN VTC",
         "isNew": true
       },
       {
-        "href": "#equipe",
+        "href": "/equipe",
         "label": "Equipe"
       },
       {
-        "href": "#contact",
+        "href": "/contact",
         "label": "Contact"
       }
     ]

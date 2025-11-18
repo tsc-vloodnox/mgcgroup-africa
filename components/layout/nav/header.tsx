@@ -12,18 +12,6 @@ export const Header = () => {
 
   const [menuState, setMenuState] = React.useState(false);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setMenuState(false);
-    }
-  };
-
   if (!header) return null;
 
   return (
@@ -75,8 +63,7 @@ export const Header = () => {
                   {header.nav?.map((item, index) => (
                     <li key={index} className="relative">
                       <Link
-                        href={item?.href || "#"}
-                        onClick={(e) => handleNavClick(e, item?.href || "#")}
+                        href={item?.href || "/"}
                         className="text-muted-foreground hover:text-accent-foreground block duration-150"
                       >
                         <span>{item?.label}</span>
@@ -102,8 +89,7 @@ export const Header = () => {
                   {header.nav?.map((item, index) => (
                     <li key={index} className="relative">
                       <Link
-                        href={item?.href || "#"}
-                        onClick={(e) => handleNavClick(e, item?.href || "#")}
+                        href={item?.href || "/"}
                         className="text-muted-foreground hover:text-accent-foreground block duration-150"
                       >
                         <span>{item?.label}</span>
